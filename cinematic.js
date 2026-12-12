@@ -208,7 +208,15 @@
     if (xp) {
       xp.classList.remove('static');
       var scene = xp.querySelector('.xp-scene'), layers = xp.querySelectorAll('.xp-layer'), items = xp.querySelectorAll('.xp-list li');
-      var setActive = function (p) { var k = p < 0.34 ? 0 : p < 0.67 ? 1 : 2; items.forEach(function (li, i) { li.classList.toggle('on', i <= k); }); };
+      // One layer at a time: the active one is lit, the other two almost vanish
+      var current = -1;
+      var setActive = function (p) {
+        var k = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
+        if (k === current) return; current = k;
+        items.forEach(function (li, i) { li.classList.toggle('on', i === k); });
+        layers.forEach(function (ly) { gsap.to(ly, { autoAlpha: +ly.dataset.l === k ? 1 : 0.07, duration: 0.45, overwrite: 'auto' }); });
+      };
+      setActive(0);
       mm.add('(min-width: 861px)', function () { build(150, true); });
       mm.add('(max-width: 860px)', function () { build(80, false); });
       function build(depth, pin) {
@@ -216,8 +224,8 @@
         var t = gsap.timeline({ scrollTrigger: { trigger: tile, start: pin ? 'center center' : 'top 70%', end: pin ? '+=110%' : 'bottom 35%', scrub: 1.1, pin: pin, anticipatePin: 1,
           onUpdate: function (s) { setActive(s.progress); } } });
         t.fromTo(scene, { rotationY: 0, rotationX: 0 }, { rotationY: -40, rotationX: 8, ease: 'none' }, 0)
-         .fromTo(layers[2], { z: 0, autoAlpha: 0.2 }, { z: -depth, autoAlpha: 1, ease: 'none' }, 0)
-         .fromTo(layers[1], { z: 0, autoAlpha: 0.2 }, { z: 0, autoAlpha: 1, ease: 'none' }, 0)
+         .fromTo(layers[2], { z: 0 }, { z: -depth, ease: 'none' }, 0)
+         .fromTo(layers[1], { z: 0 }, { z: 0, ease: 'none' }, 0)
          .fromTo(layers[0], { z: 0 }, { z: depth, ease: 'none' }, 0);
         return function () { gsap.set([scene, layers], { clearProps: 'all' }); };
       }
