@@ -70,11 +70,11 @@
             '<li data-l="2"><b data-t="Articulacions i columna|Articulaciones y columna">Articulacions i columna</b><span data-t="Mobilitat, lesions i recuperació. Rehabilitació i osteopatia.|Movilidad, lesiones y recuperación. Rehabilitación y osteopatía.">Mobilitat, lesions i recuperació. Rehabilitació i osteopatia.</span></li>' +
           '</ol>' +
         '</div>' +
-        '<div class="xp-stage" aria-hidden="true"><div class="xp-scene">' +
+        '<div class="xp-stage" aria-hidden="true"><div class="xp-spin"><div class="xp-scene">' +
           '<div class="xp-layer" data-l="2"><svg viewBox="0 0 200 470">' + OUT + '<g class="xp-bone"><ellipse cx="100" cy="34" rx="13" ry="16"/><path d="M100 60 V238" stroke-dasharray="3 4"/><path d="' + SKL + '"/><path d="' + SKL + '" transform="translate(200 0) scale(-1 1)"/></g><g class="xp-joint">' + jointsSvg + '</g></svg></div>' +
           '<div class="xp-layer" data-l="1"><svg viewBox="0 0 200 470">' + OUT + '<g class="xp-muscle"><path d="' + MUS + '"/><path d="' + MUS + '" transform="translate(200 0) scale(-1 1)"/></g></svg></div>' +
           '<div class="xp-layer" data-l="0"><svg viewBox="0 0 200 470"><g class="xp-skin"><use href="#fg-half" fill="url(#fg-side)"/><use href="#fg-half" fill="url(#fg-side)" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="36" rx="19.5" ry="23.5" fill="url(#fg-head)"/></g></svg></div>' +
-        '</div></div>' +
+        '</div></div></div>' +
       '</div></div>';
     treatSec.parentNode.insertBefore(sec, treatSec);
     sec.classList.add('static');
@@ -217,6 +217,38 @@
         layers.forEach(function (ly) { gsap.to(ly, { autoAlpha: +ly.dataset.l === k ? 1 : 0.07, duration: 0.45, overwrite: 'auto' }); });
       };
       setActive(0);
+
+      // Tap a layer in the list to show it
+      items.forEach(function (li, i) {
+        li.addEventListener('click', function () { current = -1; setActive(i / 3 + 0.01); });
+      });
+
+      // Grab the body and turn it in 3D: it follows the mouse or finger, then keeps a little momentum
+      var spin = xp.querySelector('.xp-spin'), rot = 0, tilt = 0, grab = null;
+      var rotTo = gsap.quickTo(spin, 'rotationY', { duration: 0.5, ease: 'power3.out' });
+      var tiltTo = gsap.quickTo(spin, 'rotationX', { duration: 0.5, ease: 'power3.out' });
+      spin.addEventListener('pointerdown', function (e) {
+        grab = { x: e.clientX, y: e.clientY, r: rot, t: tilt, last: e.clientX, v: 0, on: false, id: e.pointerId };
+      });
+      spin.addEventListener('pointermove', function (e) {
+        if (!grab) return;
+        var dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+        if (!grab.on) {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { grab = null; return; } // vertical swipe: let the page scroll
+          if (Math.abs(dx) < 6) return;
+          grab.on = true; spin.setPointerCapture(grab.id); spin.classList.add('grabbing');
+        }
+        grab.v = e.clientX - grab.last; grab.last = e.clientX;
+        rot = grab.r + dx * 0.6; tilt = Math.max(-18, Math.min(18, grab.t - dy * 0.2));
+        rotTo(rot); tiltTo(tilt);
+      });
+      var release = function () {
+        if (!grab) return;
+        if (grab.on) { rot += grab.v * 4; rotTo(rot); tilt = 0; tiltTo(0); spin.classList.remove('grabbing'); }
+        grab = null;
+      };
+      spin.addEventListener('pointerup', release);
+      spin.addEventListener('pointercancel', release);
       mm.add('(min-width: 861px)', function () { build(150, true); });
       mm.add('(max-width: 860px)', function () { build(80, false); });
       function build(depth, pin) {

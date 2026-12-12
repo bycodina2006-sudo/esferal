@@ -73,6 +73,10 @@ html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
 .xp-list span { font-size: 14px; color: rgba(255,255,255,.75); }
 .xp-list li[data-l="1"] b { color: #ffb3a8; } .xp-list li[data-l="2"] b { color: #b9dcff; }
 .xp-stage { perspective: 1400px; height: 560px; display: grid; place-items: center; }
+.xp-stage[aria-hidden] { pointer-events: auto; }
+.xp-spin { transform-style: preserve-3d; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; padding: 0 40px; }
+.xp-spin.grabbing { cursor: grabbing; }
+.xp-list li { cursor: pointer; }
 .xp-scene { position: relative; width: 240px; height: 560px; transform-style: preserve-3d; }
 .xp-layer { position: absolute; inset: 0; }
 .xp-layer svg { width: 100%; height: 100%; overflow: visible; }
