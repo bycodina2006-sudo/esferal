@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esferal, fisioteràpia especialitzada a Girona</title>
+<meta name="description" content="Fisioteràpia, osteopatia, acupuntura, hijama i hipopressius a la Gran Via de Jaume I de Girona. Demana cita al 722 12 83 93.">
+<link rel="canonical" href="https://bycodina2006-sudo.github.io/esferal/">
+<meta name="robots" content="noindex">
+<meta property="og:url" content="https://bycodina2006-sudo.github.io/esferal/">
+<meta property="og:image" content="https://bycodina2006-sudo.github.io/esferal/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#f6f5fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Esferal, fisioteràpia especialitzada a Girona">
+<meta property="og:description" content="Toca on et fa mal i prepara el missatge per demanar cita. Fisioteràpia, osteopatia, acupuntura, hijama i hipopressius a la Gran Via de Jaume I.">
+<meta property="og:locale" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.45' stop-color='%237cc4ff'/%3E%3Cstop offset='1' stop-color='%239b8cff'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Physiotherapy","name":"Esferal","description":"Fisioteràpia especialitzada, osteopatia, acupuntura, hijama, hipopressius i ioga a Girona.","telephone":"+34722128393","address":{"@type":"PostalAddress","streetAddress":"Gran Via de Jaume I, 3, entresòl B","postalCode":"17001","addressLocality":"Girona","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00"}],"availableLanguage":["ca","es"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=optional" rel="stylesheet">
+<style>
+  /* Blend of 0 (Apple product page: structure, type, pills, "closer look" tile, statement)
+     and 2 (night instrument: dark ground, translucent glowing body, scan, console builder). */
+  :root {
+    --bg: #000; --tile: #111214; --tile-2: #1a1b1f; --line: rgba(255,255,255,.1);
+    --text: #f5f5f7; --text-2: #a1a1a6; --accent: #2997ff; --cyan: #7cc4ff; --violet: #9b8cff; --mark: #ff6b85; --wa: #30d158;
+    --fig-1: rgba(200,222,255,.36); --fig-2: rgba(150,170,255,.15); --fig-3: rgba(120,120,255,.05); --fig-floor: rgba(124,196,255,.4);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; scrollbar-color: #333 var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.47; letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  ::selection { background: rgba(41,151,255,.45); }
+  a { color: var(--accent); text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  button { font: inherit; letter-spacing: inherit; color: inherit; }
+  [id] { scroll-margin-top: 64px; }
+  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 22px; }
+  .wide { max-width: 1260px; margin: 0 auto; padding: 0 22px; }
+
+  .pill, .plus, .seg button, .lang button, .q .chips button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, box-shadow 200ms ease, border-color 150ms ease; }
+  .pill:active, .plus:active, .seg button:active, .lang button:active, .q .chips button:active { transform: scale(0.97); }
+
+  .proposal { background: #0b0b0d; color: var(--text-2); font-size: 12px; text-align: center; padding: 10px 16px; letter-spacing: -0.01em; }
+
+  /* Local nav: Apple product bar, dark glass */
+  .top { position: sticky; top: 0; z-index: 30; background: rgba(0,0,0,.6); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.12); opacity: 0; transition: opacity 200ms ease; }
+  .top.scrolled::after { opacity: 1; }
+  .top .wide { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+  .brand i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--cyan) 42%, var(--violet) 82%); box-shadow: 0 0 14px rgba(124,196,255,.55); }
+  .top-right { display: flex; align-items: center; gap: 22px; }
+  .local-nav { display: flex; gap: 22px; }
+  .local-nav a { font-size: 12px; color: var(--text); opacity: .8; padding: 8px 0; display: inline-block; letter-spacing: -0.01em; }
+  .local-nav a.here { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) { .local-nav a:hover { opacity: 1; color: var(--accent); } }
+  .lang { display: flex; gap: 2px; }
+  .lang button { border: 0; background: none; font-size: 12px; padding: 5px 7px; border-radius: 6px; color: var(--text-2); min-width: 28px; }
+  .lang button[aria-pressed="true"] { color: var(--text); background: rgba(255,255,255,.1); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; border: 0; background: var(--accent); color: #fff; border-radius: 980px; font-weight: 400; }
+  .pill.small { font-size: 12px; padding: 5px 12px; }
+  .pill.big { font-size: 17px; padding: 12px 22px; }
+  .pill.wa { background: var(--wa); color: #03170a; font-weight: 500; }
+  .more { font-size: 17px; }
+  .more::after { content: ""; display: inline-block; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); margin-left: 6px; vertical-align: 1px; }
+  @media (max-width: 900px) { .local-nav { display: none; } }
+
+  /* Hero: Apple centred type over the instrument's aurora and grid */
+  .hero { position: relative; text-align: center; padding: 96px 0 80px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 760px; pointer-events: none;
+    background: radial-gradient(520px 300px at 62% 30%, rgba(155,140,255,.28), transparent 70%), radial-gradient(480px 280px at 38% 20%, rgba(41,151,255,.22), transparent 70%); }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 15%, transparent 65%); mask-image: radial-gradient(ellipse at 50% 35%, #000 15%, transparent 65%); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero .name { font-size: 21px; font-weight: 600; letter-spacing: .011em; margin-bottom: 6px; color: var(--text-2); }
+  .hero h1 { font-size: clamp(52px, 9.5vw, 104px); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; color: #fff; }
+  .hero .sub { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.33; color: var(--text-2); max-width: 30ch; margin: 18px auto 30px; letter-spacing: -0.015em; }
+  .hero .actions { display: flex; gap: 26px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .hero .rating { margin-top: 28px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 10px; background: rgba(255,255,255,.04); }
+  .hero .rating .live { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 10px var(--wa); }
+  .hero .rating b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Closer look: Apple tile with + list, figure inside the scanner */
+  .closer { padding: 30px 0 0; }
+  .sec-title { font-size: clamp(40px, 5.6vw, 56px); font-weight: 700; line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 34px; color: #fff; }
+  .tile { background: var(--tile); border-radius: 28px; }
+  .closer .tile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 760px; padding: 48px; gap: 24px; position: relative; overflow: hidden; }
+  .closer .tile::before { content: ""; position: absolute; right: -10%; top: 10%; width: 70%; height: 80%; pointer-events: none; background: radial-gradient(closest-side, rgba(124,196,255,.13), transparent); }
+  .zones { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; position: relative; z-index: 2; }
+  .zones h3 { font-size: 12px; font-weight: 600; color: var(--text-2); margin: 10px 0 2px 4px; letter-spacing: -0.01em; }
+  .zones h3:first-child { margin-top: 0; }
+  .zones > div { display: contents; }
+  .plus { display: inline-flex; align-items: center; gap: 12px; border: 0; background: rgba(255,255,255,.08); border-radius: 28px; padding: 11px 20px 11px 12px; font-size: 15px; font-weight: 600; text-align: left; max-width: 100%; color: var(--text); }
+  .plus .row { display: contents; }
+  .plus .ic { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--text); display: grid; place-items: center; transition: transform 300ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
+  .plus .ic svg { width: 11px; height: 11px; stroke: var(--text); stroke-width: 2; transition: stroke 150ms ease; }
+  .plus .txt { display: none; font-weight: 400; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+  .plus .go { display: none; font-weight: 400; font-size: 15px; color: var(--accent); }
+  .plus[aria-expanded="true"] { background: var(--tile-2); flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 20px 18px; border-radius: 22px; max-width: 380px; cursor: default; box-shadow: 0 0 0 1px rgba(255,107,133,.35), 0 10px 30px rgba(0,0,0,.4); }
+  .plus[aria-expanded="true"] .row { display: flex; align-items: center; gap: 12px; }
+  .plus[aria-expanded="true"] .ic { transform: rotate(45deg); background: var(--mark); border-color: var(--mark); }
+  .plus[aria-expanded="true"] .ic svg { stroke: #fff; }
+  .plus[aria-expanded="true"] .txt, .plus[aria-expanded="true"] .go { display: block; }
+  @media (hover: hover) and (pointer: fine) { .plus:not([aria-expanded="true"]):hover { background: rgba(255,255,255,.14); } }
+
+  .figure { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .scanner { position: relative; width: 100%; border: 1px solid var(--line); border-radius: 24px; padding: 18px 18px 10px; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); overflow: hidden; }
+  .scanner::before { content: ""; position: absolute; left: 0; right: 0; height: 120px; top: -120px; pointer-events: none; z-index: 1;
+    background: linear-gradient(180deg, transparent, rgba(124,196,255,.10) 70%, rgba(124,196,255,.5) 99%, transparent); animation: scan 2.4s var(--ease-out) .4s 1 both; }
+  @keyframes scan { from { top: -120px; } to { top: 100%; } }
+  .scan-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .scan-head small { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .seg { display: inline-flex; background: rgba(255,255,255,.08); border-radius: 980px; padding: 3px; }
+  .seg button { border: 0; background: none; font-size: 13px; padding: 6px 16px; border-radius: 980px; color: var(--text-2); }
+  .seg button[aria-pressed="true"] { background: rgba(255,255,255,.16); color: var(--text); font-weight: 600; }
+  .turn { perspective: 1100px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; width: 100%; display: flex; justify-content: center; }
+  .turn.dragging { cursor: grabbing; }
+  #fig { height: min(560px, 66vh); width: auto; overflow: visible; }
+  #fig .fig-body { filter: drop-shadow(0 0 26px rgba(124,160,255,.28)); }
+  #fig .body { stroke: rgba(200,222,255,.55); stroke-width: .8; vector-effect: non-scaling-stroke; }
+  #fig .fig-lines { stroke: rgba(200,222,255,.38); stroke-width: .7; }
+  #fig.whole .body { stroke: var(--violet); }
+  .fig-note { font-size: 12px; color: var(--text-2); text-align: center; margin-top: 4px; }
+  .pt { cursor: pointer; -webkit-tap-highlight-color: transparent; } .pt.hidden { display: none; } .pt:focus { outline: none; }
+  .pt .hit { fill: transparent; }
+  .pt .halo { fill: rgba(124,196,255,.18); transform-box: fill-box; transform-origin: center; transition: transform 300ms var(--ease-out), fill 150ms ease; }
+  .pt .dot { fill: #070b18; stroke: var(--cyan); stroke-width: 1.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; transition: transform 200ms var(--ease-out), stroke 150ms ease; filter: drop-shadow(0 0 4px var(--cyan)); }
+  .pt .core { fill: var(--cyan); transition: fill 150ms ease; }
+  .pt.press .dot { transform: scale(.85); }
+  @media (hover: hover) and (pointer: fine) { .pt:hover .dot { transform: scale(1.15); } }
+  .pt.on .halo { fill: rgba(255,107,133,.22); transform: scale(2); }
+  .pt.on .dot { stroke: var(--mark); filter: drop-shadow(0 0 6px var(--mark)); } .pt.on .core { fill: var(--mark); }
+  .pt:focus-visible .dot { stroke-width: 3; }
+
+  /* Detail + builder: Apple tile, console inside */
+  .detail { padding: 24px 0 0; }
+  .detail .tile { padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .detail .tile > * { min-width: 0; }
+  .detail h2 { font-size: clamp(32px, 4vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -0.028em; margin-bottom: 14px; color: #fff; }
+  .detail .desc { color: var(--text-2); font-size: 19px; line-height: 1.42; max-width: 42ch; margin-bottom: 30px; }
+  .facts-mini { display: grid; gap: 22px; }
+  .facts-mini h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .facts-mini p { max-width: 44ch; color: var(--text-2); }
+  .facts-mini .tech { color: var(--cyan); }
+  .disclaimer { font-size: 12px; color: var(--text-2); margin-top: 26px; }
+  .builder { background: #000; border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+  .builder > h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .builder > p { color: var(--text-2); font-size: 15px; margin-bottom: 22px; }
+  .q { margin-bottom: 22px; }
+  .q > span { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .q .chips button { border: 1px solid var(--line); background: rgba(255,255,255,.04); border-radius: 980px; font-size: 14px; padding: 8px 14px; }
+  .q .chips button[aria-pressed="true"] { background: rgba(124,196,255,.14); border-color: var(--cyan); color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .q .chips button:not([aria-pressed="true"]):hover { border-color: rgba(255,255,255,.3); } }
+  @media (pointer: coarse) { .q .chips button { min-height: 44px; } }
+  .range-row { display: flex; align-items: center; gap: 16px; }
+  .range-row input { flex: 1; accent-color: var(--mark); height: 28px; }
+  .range-row output { font-size: 34px; font-weight: 700; min-width: 2.2ch; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+    color: color-mix(in oklab, var(--cyan), var(--mark) calc(var(--pain, .4) * 100%)); text-shadow: 0 0 20px currentColor; transition: color 150ms ease; }
+  .pain-word { font-size: 14px; color: var(--text-2); margin-top: 6px; min-height: 1.4em; }
+  .bubble-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: block; }
+  .bubble { background: rgba(48,209,88,.1); border: 1px solid rgba(48,209,88,.28); border-radius: 18px 18px 18px 6px; padding: 14px 16px; font-size: 16px; margin-bottom: 20px; }
+  .builder.disabled .q, .builder.disabled .bubble-wrap { opacity: .4; pointer-events: none; }
+
+  /* Sections */
+  .block { padding: 120px 0; }
+  .lede { font-size: 21px; line-height: 1.38; color: var(--text-2); max-width: 40ch; letter-spacing: -0.017em; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(124,196,255,.5); color: var(--cyan); font-weight: 600; font-size: 17px; margin-bottom: 18px; font-variant-numeric: tabular-nums; box-shadow: 0 0 18px rgba(124,196,255,.15); }
+  .steps h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .steps p { color: var(--text-2); }
+  .treat { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .treat div { background: var(--bg); padding: 28px 30px; }
+  .treat dt { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .treat dd { color: var(--text-2); max-width: 46ch; }
+  .treat dd strong { color: var(--text); font-weight: 600; }
+
+  .statement { position: relative; overflow: hidden; height: min(110vh, 960px); display: grid; place-items: center; }
+  .rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .rings span { position: absolute; border-radius: 50%; width: var(--s); aspect-ratio: 1; border: 1px solid rgba(124,196,255,var(--o)); box-shadow: 0 0 24px rgba(124,196,255,calc(var(--o) * .4));
+    transform: scale(calc(0.6 + var(--p, 0) * 0.4 * var(--k))); }
+  .rings span:nth-child(1) { --s: 30vmin; --o: .7; --k: .5; border-color: rgba(255,107,133,.7); box-shadow: 0 0 30px rgba(255,107,133,.35); }
+  .rings span:nth-child(2) { --s: 46vmin; --o: .4; --k: .75; }
+  .rings span:nth-child(3) { --s: 62vmin; --o: .26; --k: 1; border-color: rgba(155,140,255,.3); }
+  .rings span:nth-child(4) { --s: 80vmin; --o: .16; --k: 1.15; }
+  .rings span:nth-child(5) { --s: 100vmin; --o: .09; --k: 1.3; }
+  .statement .wrap { position: relative; text-align: center; }
+  .statement h2 { font-size: clamp(52px, 8.5vw, 96px); font-weight: 700; line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 20px; color: #fff; }
+  .statement p { font-size: 21px; line-height: 1.38; color: var(--text-2); max-width: 34ch; margin: 0 auto; }
+
+  .review { text-align: center; }
+  .review blockquote { font-size: clamp(32px, 4.6vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; max-width: 20ch; margin: 0 auto; color: #fff; }
+  .review .src { margin-top: 22px; font-size: 17px; color: var(--text-2); }
+  .review .src b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .review .others { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; text-align: left; }
+  .review .others p { background: var(--tile); border-radius: 22px; padding: 28px; font-size: 19px; line-height: 1.4; }
+
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: stretch; }
+  .facts { display: grid; gap: 22px; margin: 28px 0 32px; }
+  .facts h3 { font-size: 14px; font-weight: 600; color: var(--text-2); margin-bottom: 2px; }
+  .facts p, .facts a { font-size: 21px; letter-spacing: -0.02em; color: var(--text); }
+  .facts a { display: inline-block; padding: 4px 0; }
+  .map { border-radius: 28px; overflow: hidden; background: var(--tile); min-height: 420px; border: 1px solid var(--line); }
+  .map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; filter: invert(.92) hue-rotate(180deg) saturate(.6) brightness(.9); }
+  footer { color: var(--text-2); font-size: 12px; padding: 22px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  .dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 22px;
+    background: rgba(28,28,30,.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    transform: translateY(140%); opacity: 0; transition: transform 320ms var(--ease-out), opacity 200ms ease; }
+  .dock.show { transform: none; opacity: 1; }
+  .dock span { font-size: 14px; font-weight: 600; }
+  .dock .pill { font-size: 15px; padding: 10px 18px; }
+  .dots { display: none; justify-content: center; margin-top: 18px; }
+  .dots button { width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #3a3a3c; transition: background-color 150ms ease, width 220ms var(--ease-out); }
+  .dots button[aria-current="true"]::before { background: var(--text); width: 22px; }
+  .dots button[aria-current="true"] { width: 34px; }
+
+  @media (max-width: 860px) {
+    .closer .tile { grid-template-columns: 1fr; padding: 24px 16px; min-height: 0; }
+    .figure { order: -1; }
+    #fig { height: min(430px, 58vh); }
+    .zones { align-items: stretch; }
+    .plus { width: 100%; }
+    .plus[aria-expanded="true"] { max-width: none; }
+    .detail .tile { grid-template-columns: 1fr; padding: 28px 18px; gap: 32px; }
+    .builder { padding: 22px 18px; }
+    .steps, .contact, .review .others, .treat { grid-template-columns: 1fr; }
+    .block { padding: 80px 0; }
+    .hero { padding: 64px 0 56px; }
+    .dock { display: flex; }
+    body { padding-bottom: 84px; }
+    .snap { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -22px; padding: 0 22px 4px; scrollbar-width: none; overscroll-behavior-x: contain; background: none !important; border: 0 !important; border-radius: 0 !important; }
+    .snap::-webkit-scrollbar { display: none; }
+    .snap > * { flex: 0 0 84%; scroll-snap-align: center; }
+    .treat.snap > div { background: var(--tile); border-radius: 22px; }
+    .dots { display: flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scanner::before { animation: none; display: none; }
+    .pill, .plus, .seg button, .lang button, .q .chips button, .pt .dot, .pt .halo, .plus .ic { transition-property: background-color, color, fill, stroke, opacity, box-shadow, border-color; }
+    .pill:active, .plus:active, .seg button:active, .lang button:active, .q .chips button:active { transform: none; }
+    .rings span { transform: none; }
+    .dock { transition: opacity 200ms ease; transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .top, .dock { background: #111; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+  /* Skip link: first keyboard stop, visible only when focused */
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 12px; transition: top 160ms var(--ease-out); }
+  .skip:focus { top: 12px; }
+
+  /* Hover feedback for the controls that had none (pointer devices only) */
+  @media (hover: hover) and (pointer: fine) {
+    .lang button:not([aria-pressed="true"]):hover, .seg button:not([aria-pressed="true"]):hover { background: rgba(127,127,160,.16); color: var(--text); }
+    .facts a:hover { color: var(--accent); }
+  }
+
+  /* Builder before a zone is chosen: keep it readable and usable (duration and pain still work) */
+  .builder.disabled .q, .builder.disabled .bubble-wrap { opacity: 1; pointer-events: auto; }
+  .builder.disabled .q:first-of-type { display: none; }
+
+  /* ---------- Light, warmer default ("clar"): daylight page, the figure keeps its dusk stage so the glow still reads ---------- */
+  body.clar {
+    --bg: #f6f5fb; --tile: #ffffff; --tile-2: #ffffff; --line: rgba(28,32,70,.10);
+    --text: #161a30; --text-2: #5c6279; --accent: #3156e0; --mark: #ff6f61; --wa: #25c164;
+    background: var(--bg); color: var(--text);
+  }
+  html:has(body.clar) { background: #f6f5fb; color-scheme: light; scrollbar-color: #c9cbe0 #f6f5fb; }
+  body.clar ::selection { background: #dfe5ff; }
+  body.clar .proposal { background: #ecebf6; }
+  body.clar .top { background: rgba(246,245,251,.72); }
+  body.clar .top::after { background: rgba(28,32,70,.12); }
+  body.clar .brand, body.clar .local-nav a, body.clar .facts p, body.clar .facts a { color: var(--text); }
+  body.clar .lang button[aria-pressed="true"] { background: rgba(28,32,70,.07); }
+  body.clar .pill.wa { color: #fff; }
+
+  body.clar .hero::before { background:
+      radial-gradient(560px 320px at 64% 28%, rgba(176,150,255,.42), transparent 70%),
+      radial-gradient(520px 300px at 36% 18%, rgba(120,180,255,.40), transparent 70%),
+      radial-gradient(420px 260px at 52% 62%, rgba(255,190,160,.40), transparent 70%); }
+  body.clar .hero::after { opacity: .6; }
+  body.clar .hero h1, body.clar .sec-title, body.clar .detail h2, body.clar .statement h2, body.clar .review blockquote { color: var(--text); }
+  body.clar .hero .name { color: var(--text-2); }
+  body.clar .hero .rating { background: rgba(255,255,255,.7); }
+
+  /* The closer-look tile becomes a dusk stage: violet to warm, so the translucent body glows against it */
+  body.clar .closer .tile { background: linear-gradient(155deg, #262c66 0%, #3a3a8a 46%, #7a5aa8 82%, #c77b8e 120%); color: #f5f5f7; }
+  body.clar .closer .tile::before { background: radial-gradient(closest-side, rgba(255,214,190,.22), transparent); }
+  body.clar .zones h3 { color: rgba(255,255,255,.72); }
+  body.clar .plus { background: rgba(255,255,255,.14); color: #fff; }
+  body.clar .plus .ic { border-color: #fff; } body.clar .plus .ic svg { stroke: #fff; }
+  body.clar .plus[aria-expanded="true"] { background: #fff; color: var(--text); box-shadow: 0 14px 34px rgba(20,16,60,.35); }
+  body.clar .plus[aria-expanded="true"] .txt { color: var(--text-2); }
+  body.clar .plus[aria-expanded="true"] .ic { background: var(--mark); border-color: var(--mark); }
+  @media (hover: hover) and (pointer: fine) { body.clar .plus:not([aria-expanded="true"]):hover { background: rgba(255,255,255,.24); } }
+  body.clar .scanner { border-color: rgba(255,255,255,.18); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+  body.clar .scan-head small, body.clar .fig-note { color: rgba(255,255,255,.72); }
+  body.clar .seg { background: rgba(255,255,255,.14); }
+  body.clar .seg button { color: rgba(255,255,255,.78); }
+  body.clar .seg button[aria-pressed="true"] { background: #fff; color: var(--text); }
+  body.clar .pt.on .halo { fill: rgba(255,111,97,.3); }
+  body.clar .pt.on .dot { stroke: #ff8a7d; filter: drop-shadow(0 0 6px #ff8a7d); } body.clar .pt.on .core { fill: #ff8a7d; }
+
+  body.clar .detail .tile { box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgba(28,32,70,.25); }
+  body.clar .facts-mini .tech { color: var(--accent); }
+  body.clar .builder { background: linear-gradient(160deg, #f3f1ff, #fff3ee); border-color: transparent; }
+  body.clar .q .chips button { background: #fff; }
+  body.clar .q .chips button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+  body.clar .range-row output { color: color-mix(in oklab, #3aa0ff, var(--mark) calc(var(--pain, .4) * 100%)); text-shadow: none; }
+  body.clar .bubble { background: #e3f8e9; border-color: #c4ecd1; }
+
+  body.clar .steps li::before { border-color: rgba(49,86,224,.35); color: var(--accent); background: #fff; box-shadow: 0 6px 16px rgba(49,86,224,.15); }
+  body.clar .treat div { background: #fff; }
+  body.clar .statement { background: linear-gradient(180deg, var(--bg), #efeafc 45%, #fdeee7 100%); }
+  body.clar .rings span { border-color: rgba(58,58,138,var(--o)); box-shadow: none; }
+  body.clar .rings span:nth-child(1) { border-color: rgba(255,111,97,.8); }
+  body.clar .review .others p { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  body.clar .map { border-color: var(--line); }
+  body.clar .map iframe { filter: none; }
+  body.clar .dock { background: rgba(255,255,255,.82); box-shadow: 0 10px 30px rgba(28,32,70,.18); }
+  body.clar .dots button::before { background: #cfd1e2; }
+  body.clar .dots button[aria-current="true"]::before { background: var(--text); }
+  @media (max-width: 860px) { body.clar .treat.snap > div { background: #fff; box-shadow: 0 0 0 1px var(--line); } }
+
+  /* ---------- Jury pass: hovers in the site's own motion ---------- */
+  /* Pills: a darker fill wipes in from the left (not a colour swap) */
+  .pill { position: relative; isolation: isolate; overflow: hidden; --wipe: #0060d0; }
+  .pill.wa { --wipe: #26b44c; }
+  body.clar .pill { --wipe: #1f3db4; }
+  body.clar .pill.wa { --wipe: #0f6a31; }
+  .pill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wipe); clip-path: inset(0 100% 0 0); transition: clip-path 380ms var(--ease-out); }
+  /* WhatsApp pills carry the chat icon; green only lives next to it */
+  .pill.wa::after { content: ""; order: -1; flex: none; width: 1.05em; height: 1.05em; margin-right: .45em; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm-3 5.2c.3 0 .6 0 .8.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c.8 1.5 1.9 2.6 3.4 3.4l.7-.8c.2-.2.4-.3.7-.2l2.1 1c.4.2.4.5.4.8-.1 1.2-1.2 2-2.3 2-3.9-.4-7.4-3.9-7.8-7.8 0-1.2.8-2.2 1.8-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm-3 5.2c.3 0 .6 0 .8.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c.8 1.5 1.9 2.6 3.4 3.4l.7-.8c.2-.2.4-.3.7-.2l2.1 1c.4.2.4.5.4.8-.1 1.2-1.2 2-2.3 2-3.9-.4-7.4-3.9-7.8-7.8 0-1.2.8-2.2 1.8-2.4z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* Contrast fix: deeper green so white text passes AA (5,0:1) */
+  body.clar { --wa: #15803d; }
+
+  /* Text links: the underline draws in from the left */
+  .more, .local-nav a, .facts a { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 calc(100% - 2px); background-size: 0 1.5px; transition: background-size 320ms var(--ease-out), color 150ms ease, opacity 150ms ease; }
+  .local-nav a { background-position: 0 calc(100% - 4px); background-size: 0 1px; }
+  .more::after { transition: transform 260ms var(--ease-out); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover::before { clip-path: inset(0 0 0 0); }
+    .more:hover { background-size: calc(100% - 13px) 1.5px; }
+    .more:hover::after { transform: translateX(3px) rotate(45deg); }
+    .local-nav a:hover { background-size: 100% 1px; }
+    .facts a:hover { background-size: 100% 1.5px; }
+    /* + list: the icon turns and fills, and its dot on the figure answers */
+    .plus:not([aria-expanded="true"]):hover .ic, .plus.peek:not([aria-expanded="true"]) .ic { transform: rotate(90deg); background: #fff; }
+    body:not(.clar) .plus:not([aria-expanded="true"]):hover .ic, body:not(.clar) .plus.peek:not([aria-expanded="true"]) .ic { background: var(--text); }
+    .plus:not([aria-expanded="true"]):hover .ic svg, .plus.peek:not([aria-expanded="true"]) .ic svg { stroke: #262c66; }
+    body.clar .plus.peek:not([aria-expanded="true"]) { background: rgba(255,255,255,.24); }
+    .q .chips button:not([aria-pressed="true"]):hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(28,32,70,.45); }
+  }
+  .pt.peek .halo { fill: rgba(255,214,190,.4); animation: peek 1100ms ease-in-out infinite alternate; }
+  .pt.peek .dot { transform: scale(1.2); }
+  @keyframes peek { from { transform: scale(1.3); } to { transform: scale(2.3); } }
+
+  /* Empty detail column: quick picks instead of blank space */
+  .quick { margin-top: 6px; }
+  .quick .chips button { font-weight: 600; }
+
+  main:focus { outline: none; }
+
+  /* ---------- Jury pass 2 ---------- */
+  /* One content edge for every section */
+  .wrap { max-width: 1260px; }
+
+  /* Hero: the question and the body that answers it, side by side */
+  .hero { text-align: left; padding: 56px 0 72px; }
+  .hero::after { display: none; }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(52px, 7.4vw, 104px); }
+  .hero .sub { margin: 20px 0 32px; max-width: 26ch; }
+  .hero .actions { justify-content: flex-start; }
+  .hero-fig { position: relative; display: block; height: min(560px, 68vh); min-height: 420px; border-radius: 28px; overflow: hidden; isolation: isolate;
+    background: var(--tile); box-shadow: 0 30px 60px -30px rgba(38,44,102,.55); }
+  body.clar .hero-fig { background: linear-gradient(155deg, #262c66 0%, #3a3a8a 46%, #7a5aa8 82%, #c77b8e 120%); }
+  .hero-fig::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 40% at 58% 30%, rgba(255,214,190,.28), transparent 70%); }
+  .hero-fig svg { position: absolute; left: 50%; top: 9%; height: 112%; width: auto; overflow: visible; transform: translateX(-50%); transition: transform 600ms var(--ease-out); }
+  .hero-fig .body { stroke: rgba(200,222,255,.55); stroke-width: .8; vector-effect: non-scaling-stroke; }
+  .hf-pt .halo { fill: rgba(124,196,255,.2); transform-box: fill-box; transform-origin: center; }
+  .hf-pt .dot { fill: #070b18; stroke: var(--cyan); stroke-width: 1.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px var(--cyan)); }
+  .hf-pt.live .halo { fill: rgba(255,111,97,.35); animation: peek 1400ms ease-in-out infinite alternate; }
+  .hf-pt.live .dot { stroke: #ff8a7d; filter: drop-shadow(0 0 6px #ff8a7d); }
+  .hero-fig .hint { position: absolute; left: 22px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 980px; font-size: 15px; font-weight: 600; color: #fff;
+    background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .hero-fig .hint::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-top: -3px; transition: transform 260ms var(--ease-out); }
+  .hero-fig:active svg { transform: translateX(-50%) scale(.985); }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-fig:hover svg { transform: translateX(-50%) scale(1.03); }
+    .hero-fig:hover .hint::after { transform: translateY(3px) rotate(45deg); }
+  }
+
+  /* Zones tile: the list in two columns, so the panel has no hole between list and figure */
+  .zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; align-content: center; }
+  .zones h3 { grid-column: 1 / -1; }
+  .zones .plus { width: 100%; }
+  .zones .plus[aria-expanded="true"] { grid-column: 1 / -1; max-width: none; }
+
+  /* Detail: the left column stays in view while the message is built */
+  .detail .tile { align-items: start; }
+  .detail .tile > div:first-child { position: sticky; top: 92px; }
+
+  /* Primary buttons: the wipe brings in ink, a clear change rather than a darker shade */
+  body.clar .pill { --wipe: #161a30; }
+  body.clar .pill.wa { --wipe: #0a4a22; }
+  .pill.wa::after { transition: transform 260ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .pill.wa:hover::after { transform: rotate(-12deg) scale(1.08); } }
+
+  .statement { height: min(90vh, 780px); }
+
+  /* ---------- Pass 3: the body's dots carry through the whole page ---------- */
+  .zs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .zchip { display: inline-flex; align-items: center; gap: 7px; border: 0; cursor: pointer; font-size: 13px; font-weight: 600; padding: 6px 12px 6px 8px; border-radius: 980px;
+    background: rgba(124,196,255,.1); color: var(--text); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+  body.clar .zchip { background: rgba(49,86,224,.07); }
+  .zchip::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #070b18; box-shadow: 0 0 0 1.5px var(--cyan), 0 0 6px var(--cyan);
+    transition: transform 200ms var(--ease-out), box-shadow 150ms ease; }
+  .zchip:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) {
+    .zchip:hover { background: rgba(255,111,97,.12); }
+    .zchip:hover::before { transform: scale(1.3); box-shadow: 0 0 0 1.5px #ff8a7d, 0 0 8px #ff8a7d; }
+  }
+  /* Step markers become figure dots: dusk core, soft halo */
+  body.clar .steps li::before { background: linear-gradient(155deg, #262c66, #7a5aa8); color: #fff; border: 0; box-shadow: 0 0 0 7px rgba(124,150,255,.16), 0 10px 22px -6px rgba(38,44,102,.45); }
+
+  /* Statement: the rings rise from below the words like a horizon, never through them */
+  .rings { transform: translateY(40%); }
+  .statement { height: min(76vh, 660px); }
+  .statement .wrap { margin-top: -6%; }
+
+  /* Zones list starts level with the scanner; detail columns sit on one centre line */
+  .closer .tile { align-items: start; }
+  .zones { padding-top: 6px; }
+  .detail .tile { align-items: center; }
+  .detail .tile > div:first-child { position: static; }
+
+  /* WhatsApp buttons get the same ink flood as Demana cita */
+  body.clar .pill.wa { --wipe: #161a30; }
+
+  /* Footer that ends the page on purpose */
+  footer { padding: 0 0 28px; }
+  footer .wrap.foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 40px; align-items: start; border-top: 1px solid var(--line); padding-top: 44px; padding-bottom: 36px; }
+  .foot-id p { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+  .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .foot-cols h2 { font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .foot-cols p, .foot-cols a { font-size: 15px; color: var(--text); line-height: 1.45; }
+  .foot-cols a { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1.5px; transition: background-size 320ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .foot-cols a:hover { background-size: 100% 1.5px; } }
+  footer .wrap.foot-base { display: flex; justify-content: space-between; gap: 16px; border-top: 0; padding-top: 0; font-size: 12px; color: var(--text-2); }
+
+  @media (max-width: 860px) {
+    .rings { transform: translateY(36%); }
+    .statement { height: auto; padding: 72px 0 200px; }
+    .statement .wrap { margin-top: 0; }
+    footer .wrap.foot { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+    .foot-cols { grid-template-columns: 1fr 1fr; }
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    footer { padding-bottom: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zchip, .zchip::before { transition-property: background-color, box-shadow; }
+    .zchip:active, .zchip:hover::before { transform: none; }
+  }
+
+  @media (max-width: 900px) {
+    .local-nav { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  }
+  @media (max-width: 860px) {
+    .hero { padding: 36px 0 48px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-fig { height: 340px; min-height: 0; }
+    .hero-fig svg { top: 7%; height: 135%; }
+    .zones { grid-template-columns: 1fr; }
+    .detail .tile > div:first-child { position: static; }
+    .statement { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hf-pt.live .halo { animation: none; transform: scale(1.8); }
+    .hero-fig svg { transition: none; }
+    .hero-fig:hover svg, .hero-fig:active svg { transform: translateX(-50%); }
+  }
+  .review .lang-note { margin-top: 18px; font-size: 14px; color: var(--text-2); }
+
+  /* Mobile: a scrollable section row under the bar, and a statement that fits the phone */
+  @media (max-width: 900px) {
+    .top .wide { flex-wrap: wrap; height: auto; column-gap: 12px; }
+    .top-right { display: contents; }
+    .brand { margin-right: auto; height: 52px; }
+    .local-nav { display: flex; order: 3; gap: 4px; width: calc(100% + 44px); margin: 0 -22px; padding: 0 22px 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .local-nav::-webkit-scrollbar { display: none; }
+    .local-nav a { flex: none; font-size: 14px; padding: 7px 13px; border-radius: 980px; opacity: 1; color: var(--text-2); background-image: none; }
+    .local-nav a.here { color: var(--text); background: rgba(127,127,160,.16); }
+    body.clar .local-nav a { color: var(--text-2); } body.clar .local-nav a.here { color: var(--text); background: rgba(28,32,70,.07); }
+    [id] { scroll-margin-top: 108px; }
+  }
+  @media (max-width: 860px) {
+    .statement { height: auto; padding: 150px 0; }
+    .statement h2 { font-size: clamp(44px, 13vw, 64px); }
+    .statement p { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pill::before { transition: none; }
+    .pt.peek .halo { animation: none; transform: scale(1.8); }
+    .more::after, .plus .ic { transition-property: background-color, border-color; }
+    .plus:hover .ic, .plus.peek .ic { transform: none !important; }
+    .q .chips button:hover { transform: none !important; }
+  }
+</style>
+</head>
+<body class="clar">
+<script>if (/[?&]fosc\b/.test(location.search)) document.body.classList.remove('clar');</script>
+<a class="skip" href="#main" data-t="Ves al contingut|Ir al contenido">Ves al contingut</a>
+
+<div class="proposal" data-t="Proposta de web de Studio Codina per a Esferal. Encara no està publicada.|Propuesta de web de Studio Codina para Esferal. Todavía no está publicada."></div>
+
+<header class="top" id="top">
+  <div class="wide">
+    <a class="brand" href="./"><i aria-hidden="true"></i>Esferal</a>
+    <div class="top-right">
+      <nav class="local-nav" aria-label="Seccions">
+        <a href="#zones" data-t="Zones|Zonas">Zones</a>
+        <a href="#visita" data-t="Primera visita|Primera visita">Primera visita</a>
+        <a href="#tractaments" data-t="Tractaments|Tratamientos">Tractaments</a>
+        <a href="#opinions" data-t="Opinions|Opiniones">Opinions</a>
+        <a href="#contacte" data-t="Contacte|Contacto">Contacte</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button id="b-ca" onclick="setLang('ca')">CA</button>
+        <button id="b-es" onclick="setLang('es')">ES</button>
+      </div>
+      <a class="pill small" href="tel:+34722128393" data-t="Truca|Llama">Truca</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="wide hero-grid">
+      <div class="hero-text">
+      <h1 data-t="On et fa mal?|¿Dónde te duele?"></h1>
+      <p class="sub" data-t="Fisioteràpia, osteopatia i acupuntura al centre de Girona. Comença per la zona que et molesta.|Fisioterapia, osteopatía y acupuntura en el centro de Girona. Empieza por la zona que te molesta."></p>
+      <div class="actions">
+        <a class="pill big" data-hero-cta href="https://wa.me/34722128393" target="_blank" rel="noopener" data-t="Demana cita|Pide cita">Demana cita</a>
+        <a class="more" href="#zones" data-t="Tria la zona|Elige la zona">Tria la zona</a>
+      </div>
+      <p class="rating"><span class="live" aria-hidden="true"></span><b>5,0</b> <span data-t="de mitjana en 288 opinions a Google|de media en 288 opiniones en Google"></span></p>
+      </div>
+      <a class="hero-fig" href="#zones">
+        <svg viewBox="20 0 160 300" aria-hidden="true" focusable="false">
+          <g filter="url(#fg-soft)">
+            <use class="body" href="#fg-half" fill="url(#fg-side)"/>
+            <use class="body" href="#fg-half" fill="url(#fg-side)" transform="translate(200 0) scale(-1 1)"/>
+            <ellipse class="body" cx="100" cy="36" rx="19.5" ry="23.5" fill="url(#fg-head)"/>
+          </g>
+          <g class="hf-pt"><circle class="halo" cx="100" cy="34" r="8"/><circle class="dot" cx="100" cy="34" r="5"/></g>
+          <g class="hf-pt live"><circle class="halo" cx="143" cy="92" r="8"/><circle class="dot" cx="143" cy="92" r="5"/></g>
+          <g class="hf-pt"><circle class="halo" cx="160" cy="180" r="8"/><circle class="dot" cx="160" cy="180" r="5"/></g>
+          <g class="hf-pt"><circle class="halo" cx="100" cy="228" r="8"/><circle class="dot" cx="100" cy="228" r="5"/></g>
+        </svg>
+        <span class="hint" data-t="Toca on et fa mal|Toca donde te duele">Toca on et fa mal</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="closer" id="zones">
+    <div class="wide">
+      <h2 class="sec-title" data-t="Tria la zona.|Elige la zona."></h2>
+      <div class="tile">
+        <div class="zones">
+          <h3 data-t="Part de davant|Parte delantera"></h3><div id="list-front"></div>
+          <h3 data-t="Part de darrere|Parte trasera"></h3><div id="list-back"></div>
+          <h3 data-t="Tot el cos|Todo el cuerpo"></h3><div id="list-all"></div>
+        </div>
+        <div class="figure">
+          <div class="scanner">
+            <div class="scan-head">
+              <div class="seg" role="group" aria-label="Vista">
+                <button id="v-front" onclick="setView('front')" data-t="Davant|Delante">Davant</button>
+                <button id="v-back" onclick="setView('back')" data-t="Darrere|Detrás">Darrere</button>
+              </div>
+              <small data-t="11 zones|11 zonas"></small>
+            </div>
+            <div class="turn" id="turn"></div>
+            <p class="fig-note" id="fig-note"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite">
+    <div class="wide">
+      <div class="tile">
+        <div>
+          <h2 id="d-title"></h2>
+          <p class="desc" id="d-desc"></p>
+          <div class="q quick" id="d-quick">
+            <span data-t="Les que més ens consulteu|Las que más nos consultáis">Les que més ens consulteu</span>
+            <div class="chips">
+              <button type="button" onclick="esferal.pick('espatlla')" data-t="Espatlla|Hombro">Espatlla</button>
+              <button type="button" onclick="esferal.pick('lumbar')" data-t="Lumbars|Lumbares">Lumbars</button>
+              <button type="button" onclick="esferal.pick('coll')" data-t="Coll|Cuello">Coll</button>
+              <button type="button" onclick="esferal.pick('genoll')" data-t="Genoll|Rodilla">Genoll</button>
+              <button type="button" onclick="esferal.pick('estres')" data-t="Estrès i son|Estrés y sueño">Estrès i son</button>
+            </div>
+          </div>
+          <div class="facts-mini" id="d-facts">
+            <div><h3 data-t="Com ho tractem|Cómo lo tratamos"></h3><p class="tech" id="d-tech"></p></div>
+            <div><h3 data-t="Mentre no vens|Mientras no vienes"></h3><p id="d-tip"></p></div>
+          </div>
+          <p class="disclaimer" data-t="Informació orientativa. No substitueix una valoració a la consulta.|Información orientativa. No sustituye una valoración en consulta."></p>
+        </div>
+        <div class="builder" id="builder">
+          <h3 data-t="Prepara el teu missatge.|Prepara tu mensaje."></h3>
+          <p data-t="Tres preguntes i en Juanjo sabrà què et passa abans de veure't.|Tres preguntas y Juanjo sabrá qué te pasa antes de verte."></p>
+          <div class="q"><span data-t="Què notes? Pots triar-ne diversos.|¿Qué notas? Puedes elegir varios."></span><div class="chips" id="symptoms"></div></div>
+          <div class="q"><span data-t="Des de quan?|¿Desde cuándo?"></span><div class="chips" id="durations"></div></div>
+          <div class="q"><span data-t="Quant et fa mal, de l'1 al 10?|¿Cuánto te duele, del 1 al 10?"></span>
+            <div class="range-row"><input type="range" id="pain" min="1" max="10" value="5" aria-label="Intensitat del dolor"><output id="pain-out">5</output></div>
+            <p class="pain-word" id="pain-word"></p>
+          </div>
+          <div class="bubble-wrap">
+            <span class="bubble-label" data-t="El teu missatge|Tu mensaje"></span>
+            <p class="bubble" id="preview"></p>
+          </div>
+          <a class="pill big wa" id="wa" href="https://wa.me/34722128393" target="_blank" rel="noopener">Escriu a en Juanjo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visita">
+    <div class="wrap">
+      <h2 class="sec-title" data-t="La primera visita.|La primera visita."></h2>
+      <p class="lede" data-t="Les sessions les fa en Juanjo, sense presses i sense sessions en cadena.|Las sesiones las hace Juanjo, sin prisas y sin sesiones en cadena."></p>
+      <ol class="steps">
+        <li><h3 data-t="T'escolta.|Te escucha."></h3><p data-t="Què et passa, des de quan i què has provat. Valora el moviment i on neix el dolor.|Qué te pasa, desde cuándo y qué has probado. Valora el movimiento y dónde nace el dolor."></p></li>
+        <li><h3 data-t="Et tracta.|Te trata."></h3><p data-t="Combina les tècniques que t'encaixen: mans, agulles, ventoses o exercici.|Combina las técnicas que te encajan: manos, agujas, ventosas o ejercicio."></p></li>
+        <li><h3 data-t="Te'n vas amb pautes.|Te vas con pautas."></h3><p data-t="Exercicis i consells per a casa, perquè la millora duri entre sessions.|Ejercicios y consejos para casa, para que la mejora dure entre sesiones."></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="tractaments" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-title" data-t="Tractaments.|Tratamientos."></h2>
+      <dl class="treat snap" id="treat-row">
+        <div><dt data-t="Fisioteràpia i rehabilitació|Fisioterapia y rehabilitación"></dt><dd data-t="Lesions, contractures i recuperació després d'una operació o d'una lesió esportiva.|Lesiones, contracturas y recuperación tras una operación o una lesión deportiva."></dd>
+          <dd class="zs"><button type="button" class="zchip" onclick="goZone('espatlla')" data-t="Espatlla|Hombro">Espatlla</button><button type="button" class="zchip" onclick="goZone('genoll')" data-t="Genoll|Rodilla">Genoll</button><button type="button" class="zchip" onclick="goZone('turmell')" data-t="Turmell|Tobillo">Turmell</button></dd></div>
+        <div><dt data-t="Osteopatia|Osteopatía"></dt><dd data-t="Tractament manual de l'esquena, el coll i les articulacions, mirant el cos sencer.|Tratamiento manual de la espalda, el cuello y las articulaciones, mirando el cuerpo entero."></dd>
+          <dd class="zs"><button type="button" class="zchip" onclick="goZone('coll')" data-t="Coll|Cuello">Coll</button><button type="button" class="zchip" onclick="goZone('dorsal')" data-t="Esquena alta|Espalda alta">Esquena alta</button><button type="button" class="zchip" onclick="goZone('lumbar')" data-t="Lumbars|Lumbares">Lumbars</button></dd></div>
+        <div><dt data-t="Acupuntura|Acupuntura"></dt><dd data-t="Per al dolor, l'insomni, l'estrès i l'ansietat. <strong>Si et fan por les agulles, digue-ho:</strong> molts pacients començaven igual.|Para el dolor, el insomnio, el estrés y la ansiedad. <strong>Si te dan miedo las agujas, dilo:</strong> muchos pacientes empezaban igual."></dd>
+          <dd class="zs"><button type="button" class="zchip" onclick="goZone('cap')" data-t="Cap|Cabeza">Cap</button><button type="button" class="zchip" onclick="goZone('estres')" data-t="Estrès i son|Estrés y sueño">Estrès i son</button><button type="button" class="zchip" onclick="goZone('colze')" data-t="Colze|Codo">Colze</button></dd></div>
+        <div><dt data-t="Hijama (ventoses)|Hijama (ventosas)"></dt><dd data-t="Ventoses per alliberar tensió muscular i activar la circulació.|Ventosas para liberar tensión muscular y activar la circulación."></dd>
+          <dd class="zs"><button type="button" class="zchip" onclick="goZone('espatlla')" data-t="Espatlla|Hombro">Espatlla</button><button type="button" class="zchip" onclick="goZone('dorsal')" data-t="Esquena alta|Espalda alta">Esquena alta</button><button type="button" class="zchip" onclick="goZone('lumbar')" data-t="Lumbars|Lumbares">Lumbars</button></dd></div>
+        <div><dt data-t="Hipopressius|Hipopresivos"></dt><dd data-t="Sòl pelvià i faixa abdominal, també per recuperar-te després del part.|Suelo pélvico y faja abdominal, también para recuperarte tras el parto."></dd>
+          <dd class="zs"><button type="button" class="zchip" onclick="goZone('pelvis')" data-t="Sòl pelvià|Suelo pélvico">Sòl pelvià</button></dd></div>
+        <div><dt data-t="Ioga i teràpia regenerativa|Yoga y terapia regenerativa"></dt><dd data-t="Moviment conscient per mantenir el que has guanyat a les sessions.|Movimiento consciente para mantener lo que has ganado en las sesiones."></dd>
+          <dd class="zs"><button type="button" class="zchip" onclick="goZone('estres')" data-t="Estrès i son|Estrés y sueño">Estrès i son</button><button type="button" class="zchip" onclick="goZone('maluc')" data-t="Maluc|Cadera">Maluc</button><button type="button" class="zchip" onclick="goZone('genoll')" data-t="Genoll|Rodilla">Genoll</button></dd></div>
+      </dl>
+      <div class="dots" data-for="treat-row" role="group" aria-label="Tractaments"></div>
+    </div>
+  </section>
+
+  <section class="statement" id="moment" aria-labelledby="moment-title">
+    <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <h2 id="moment-title" data-t="Tornar a moure't.|Volver a moverte."></h2>
+      <p data-t="L'objectiu no és només que deixi de fer mal. És tornar a aixecar el braç, córrer o dormir tota la nit.|El objetivo no es solo que deje de doler. Es volver a levantar el brazo, correr o dormir toda la noche."></p>
+    </div>
+  </section>
+
+  <section class="block review" id="opinions">
+    <div class="wrap">
+      <blockquote lang="es">«Fui a por un hombro imposibilitado y me arregló la vida!»</blockquote>
+      <p class="src"><b>5,0</b> <span data-t="de mitjana en 288 opinions a Google|de media en 288 opiniones en Google"></span></p>
+      <div class="others snap" id="review-row">
+        <p lang="es">«Mi vida ha cambiado completamente desde cuando empecé las sesiones.»</p>
+        <p lang="es">«Se quedan muy tranquilos y contentos. Lo recomiendo.»</p>
+      </div>
+      <div class="dots" data-for="review-row" role="group" aria-label="Opinions"></div>
+      <p class="lang-note" data-t="Opinions reals de Google, en l'idioma en què es van escriure.|Opiniones reales de Google, en el idioma en que se escribieron.">Opinions reals de Google, en l'idioma en què es van escriure.</p>
+    </div>
+  </section>
+
+  <section class="block" id="contacte" style="padding-top:0">
+    <div class="wrap contact">
+      <div>
+        <h2 class="sec-title" data-t="Demana cita.|Pide cita."></h2>
+        <div class="facts">
+          <div><h3 data-t="Telèfon i WhatsApp|Teléfono y WhatsApp"></h3><a href="tel:+34722128393">722 12 83 93</a></div>
+          <div><h3 data-t="On som|Dónde estamos"></h3><p>Gran Via de Jaume I, 3, entresòl B<br>17001 Girona</p></div>
+          <div><h3 data-t="Horari|Horario"></h3><p data-t="De dilluns a divendres, a partir de les 8 h|De lunes a viernes, a partir de las 8 h"></p></div>
+        </div>
+        <a class="pill big wa" href="https://wa.me/34722128393" target="_blank" rel="noopener" data-t="Escriu per WhatsApp|Escribe por WhatsApp">Escriu per WhatsApp</a>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Gran%20Via%20de%20Jaume%20I%203%2C%2017001%20Girona&z=16&hl=ca&output=embed"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <span id="dock-text"></span>
+  <a class="pill" id="dock-btn" href="https://wa.me/34722128393" target="_blank" rel="noopener" tabindex="-1">Demana cita</a>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-id">
+      <a class="brand" href="#main"><i aria-hidden="true"></i>Esferal</a>
+      <p data-t="Fisioteràpia especialitzada a Girona.|Fisioterapia especializada en Girona.">Fisioteràpia especialitzada a Girona.</p>
+    </div>
+    <div class="foot-cols">
+      <div><h2 data-t="Telèfon|Teléfono">Telèfon</h2><a href="tel:+34722128393">722 12 83 93</a></div>
+      <div><h2 data-t="Horari|Horario">Horari</h2><p data-t="Dilluns a divendres, des de les 8 h|Lunes a viernes, desde las 8 h">Dilluns a divendres, des de les 8 h</p></div>
+      <div><h2 data-t="On som|Dónde estamos">On som</h2><p>Gran Via de Jaume I, 3<br>17001 Girona</p></div>
+    </div>
+    <a class="pill big" href="https://wa.me/34722128393" target="_blank" rel="noopener" data-t="Demana cita|Pide cita">Demana cita</a>
+  </div>
+  <div class="wrap foot-base">
+    <span>© Esferal</span>
+    <span data-t="Web de Studio Codina|Web de Studio Codina">Web de Studio Codina</span>
+  </div>
+</footer>
+<script>
+  function goZone(id) {
+    esferal.pick(id);
+    var d = document.getElementById('detail');
+    if (d) d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+</script>
+<script src="core.js"></script>
+</body>
+</html>
