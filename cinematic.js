@@ -152,7 +152,11 @@
     var xTo = gsap ? gsap.quickTo(preview, 'x', { duration: 0.45 }) : null, yTo = gsap ? gsap.quickTo(preview, 'y', { duration: 0.45 }) : null;
     $$('.treat > div').forEach(function (row) {
       var ids = $$('.zchip', row).map(function (b) { var m = /goZone\('(\w+)'\)/.exec(b.getAttribute('onclick') || ''); return m ? m[1] : null; }).filter(Boolean);
-      row.addEventListener('pointerenter', function () {
+      row.addEventListener('pointerenter', function (e) {
+        // Start at the pointer, never at the top-left corner
+        var sx = Math.min(e.clientX + 28, window.innerWidth - 240), sy = e.clientY - 140;
+        if (gsap) gsap.set(preview, { x: sx, y: sy }); else preview.style.transform = 'translate(' + sx + 'px,' + sy + 'px)';
+        if (xTo) { xTo(sx); yTo(sy); }
         dots.innerHTML = ids.map(function (id) { var p = POS[id]; return p ? '<g class="tp-dot"><circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="11"/><circle class="dot" cx="' + p[0] + '" cy="' + p[1] + '" r="6"/></g>' : ''; }).join('');
         cap.textContent = $$('.zchip', row).map(function (b) { return b.textContent; }).join(', ');
         if (gsap) gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.4, overwrite: 'auto' }); else { preview.style.visibility = 'visible'; preview.style.opacity = 1; }

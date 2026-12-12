@@ -46,6 +46,10 @@ html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
 .treat-preview p { position: absolute; left: 14px; right: 14px; bottom: 12px; font-size: 13px; font-weight: 600; color: #fff; }
 @media (max-width: 860px), (pointer: coarse) { .treat-preview { display: none; } }
 
+/* Logo sphere answers the pointer like a body dot */
+.brand i { transition: transform 400ms var(--ease-out), box-shadow 400ms ease; }
+@media (hover: hover) and (pointer: fine) { .brand:hover i { transform: scale(1.25); box-shadow: 0 0 0 6px rgba(124,196,255,.18), 0 0 18px rgba(124,196,255,.7); } }
+
 /* Spotlight cards (Aceternity / React Bits idea) */
 .spot { position: relative; isolation: isolate; }
 .spot::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms ease;
