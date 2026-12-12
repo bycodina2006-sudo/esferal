@@ -48,7 +48,9 @@ html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
 
 /* Before / after hero card */
 .hero-fig.ba { --x: 50%; }
-.ba-before { position: absolute; inset: 0; z-index: 1; background: linear-gradient(155deg, #3a1638 0%, #6a2240 55%, #a8423f 120%); clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.ba-before { position: absolute; inset: 0; z-index: 1; overflow: hidden; will-change: transform; }
+.ba-inner { position: absolute; inset: 0; background: linear-gradient(155deg, #3a1638 0%, #6a2240 55%, #a8423f 120%); will-change: transform; }
+.hero-fig.ba.dragging .hf-pt .halo { animation-play-state: paused; }
 .ba-before svg { position: absolute; left: 50%; top: 9%; height: 112%; width: auto; overflow: visible; transform: translateX(-50%); }
 .ba-before .body { stroke: rgba(255,200,190,.5); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .ba-tag { position: absolute; top: 18px; left: 20px; z-index: 3; font-size: 13px; font-weight: 600; color: #fff; padding: 5px 11px; border-radius: 980px; background: rgba(255,255,255,.16); }
@@ -58,7 +60,7 @@ button.ba-tag { z-index: 5; border: 0; font-family: inherit; cursor: pointer; pa
 button.ba-tag:active { transform: scale(0.96); }
 button.ba-tag:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { button.ba-tag:hover { background: rgba(255,255,255,.3); } }
-.ba-line { position: absolute; top: 0; bottom: 0; left: var(--x); z-index: 3; width: 2px; margin-left: -1px; background: rgba(255,255,255,.85); pointer-events: none; }
+.ba-line { position: absolute; top: 0; bottom: 0; left: 0; z-index: 3; width: 2px; margin-left: -1px; will-change: transform; background: rgba(255,255,255,.85); pointer-events: none; }
 .ba-line i { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 .ba-line i::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #262c66; font-style: normal; }
 /* The range is only for keyboards now; pointer and finger drag the card itself */

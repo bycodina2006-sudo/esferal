@@ -30,7 +30,8 @@
     painSvg.querySelectorAll('.hf-pt').forEach(function (g) { g.classList.add('live'); });
     // extra sore spots on the "before" body: lower back and knee
     painSvg.insertAdjacentHTML('beforeend', '<g class="hf-pt live"><circle class="halo" cx="100" cy="190" r="8"/><circle class="dot" cx="100" cy="190" r="5"/></g><g class="hf-pt live"><circle class="halo" cx="60" cy="110" r="8"/><circle class="dot" cx="60" cy="110" r="5"/></g>');
-    before.appendChild(painSvg);
+    var inner = document.createElement('div'); inner.className = 'ba-inner';
+    inner.appendChild(painSvg); before.appendChild(inner);
     after.querySelectorAll('.hf-pt').forEach(function (g) { g.classList.remove('live'); }); // after treatment: no sore spot left
     var hintLink = document.createElement('a');
     hintLink.className = 'hint'; hintLink.href = '#zones';
@@ -43,7 +44,17 @@
     card.appendChild(hintLink);
     figLink.parentNode.replaceChild(card, figLink);
     var range = card.querySelector('.ba-range');
-    var setX = function (v) { card.style.setProperty('--x', v + '%'); };
+    // Compositor-only wipe: the "before" window and its content slide in opposite directions,
+    // so nothing is repainted while dragging (clip-path repainted the whole card on every frame)
+    var line = card.querySelector('.ba-line'), w = card.clientWidth, lastV = 50;
+    var setX = function (v) {
+      lastV = v; var px = v / 100 * w;
+      before.style.transform = 'translate3d(' + (px - w) + 'px,0,0)';
+      inner.style.transform = 'translate3d(' + (w - px) + 'px,0,0)';
+      line.style.transform = 'translate3d(' + px + 'px,0,0)';
+    };
+    window.addEventListener('resize', function () { w = card.clientWidth; setX(lastV); });
+    card._setX = setX;
     range.addEventListener('input', function () { card.dataset.touched = '1'; setX(range.value); });
     setX(50);
     // The line follows the finger or mouse from anywhere on the card (the range stays for keyboards)
@@ -75,11 +86,11 @@
       if (!drag.on) {
         if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical: the page scrolls
         if (Math.abs(dx) < 4) return;
-        drag.on = true; card.dataset.touched = '1'; card.setPointerCapture(drag.id);
+        drag.on = true; card.dataset.touched = '1'; card.setPointerCapture(drag.id); card.classList.add('dragging');
       }
       moveTo(e.clientX);
     });
-    var endDrag = function () { drag = null; };
+    var endDrag = function () { drag = null; card.classList.remove('dragging'); };
     card.addEventListener('pointerup', endDrag);
     card.addEventListener('pointercancel', endDrag);
   }
@@ -238,7 +249,7 @@
     if (ba) {
       var baR = ba.querySelector('.ba-range'), o = { v: 50 };
       gsap.to(o, { v: 72, duration: 0.7, delay: 1.6, ease: 'power2.inOut', yoyo: true, repeat: 1,
-        onUpdate: function () { if (document.activeElement !== baR && !ba.dataset.touched) { baR.value = o.v; ba.style.setProperty('--x', o.v + '%'); } } });
+        onUpdate: function () { if (document.activeElement !== baR && !ba.dataset.touched) { baR.value = o.v; ba._setX(o.v); } } });
     }
 
     // ---------- Exploded view: layers separate in depth as you scroll ----------
