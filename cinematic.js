@@ -17,6 +17,69 @@
     hero.appendChild(wm);
   }
 
+  // ---------- Before / after in the hero card (drag the line) ----------
+  var figLink = document.querySelector('a.hero-fig');
+  if (figLink) {
+    var card = document.createElement('div');
+    card.className = 'hero-fig ba';
+    var after = figLink.querySelector('svg');
+    var hint = figLink.querySelector('.hint');
+    var before = document.createElement('div');
+    before.className = 'ba-before'; before.setAttribute('aria-hidden', 'true');
+    var painSvg = after.cloneNode(true);
+    painSvg.querySelectorAll('.hf-pt').forEach(function (g) { g.classList.add('live'); });
+    // extra sore spots on the "before" body: lower back and knee
+    painSvg.insertAdjacentHTML('beforeend', '<g class="hf-pt live"><circle class="halo" cx="100" cy="190" r="8"/><circle class="dot" cx="100" cy="190" r="5"/></g><g class="hf-pt live"><circle class="halo" cx="60" cy="110" r="8"/><circle class="dot" cx="60" cy="110" r="5"/></g>');
+    before.appendChild(painSvg);
+    before.insertAdjacentHTML('beforeend', '<span class="ba-tag" data-t="Abans|Antes">Abans</span>');
+    var hintLink = document.createElement('a');
+    hintLink.className = 'hint'; hintLink.href = '#zones';
+    hintLink.setAttribute('data-t', hint.getAttribute('data-t')); hintLink.textContent = hint.textContent;
+    card.appendChild(after);
+    card.appendChild(before);
+    card.insertAdjacentHTML('beforeend', '<span class="ba-tag ba-tag-r" aria-hidden="true" data-t="Després|Después">Després</span><span class="ba-line" aria-hidden="true"><i></i></span>' +
+      '<input class="ba-range" type="range" min="0" max="100" value="50" data-t-aria="Compara el cos abans i després del tractament|Compara el cuerpo antes y después del tratamiento" aria-label="Compara el cos abans i després del tractament">');
+    card.appendChild(hintLink);
+    figLink.parentNode.replaceChild(card, figLink);
+    var range = card.querySelector('.ba-range');
+    var setX = function (v) { card.style.setProperty('--x', v + '%'); };
+    range.addEventListener('input', function () { setX(range.value); });
+    setX(50);
+  }
+
+  // ---------- Exploded view: the body in layers (posture, muscle, joints) ----------
+  var treatSec = document.getElementById('tractaments');
+  if (treatSec && !document.getElementById('capes')) {
+    var OUT = '<g class="xp-outline"><use href="#fg-half"/><use href="#fg-half" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="36" rx="19.5" ry="23.5"/></g>';
+    var MUS = 'M136 82 C150 84 156 98 152 116 M102 88 C116 86 132 92 134 104 C126 114 110 116 102 112 M100 122 H108 M100 140 H109 M100 158 H109 M100 176 H108 ' +
+      'M114 124 C120 150 120 176 112 196 M146 118 C156 132 158 150 154 168 M158 184 C164 204 166 222 166 240 M110 262 C118 280 124 300 122 320 M126 258 C132 280 132 300 128 320 M118 340 C126 356 126 380 120 404';
+    var SKL = 'M100 80 Q120 76 138 84 M100 94 C122 94 130 112 124 138 M100 108 C118 108 124 122 120 140 M80 222 C86 244 100 246 100 246 M80 222 Q90 214 100 216 ' +
+      'M146 96 L156 172 M157 182 L166 244 M114 250 L123 322 M123 332 L121 420';
+    var JOINTS = [[146, 96], [157, 177], [114, 247], [123, 327], [121, 424]];
+    var jointsSvg = JOINTS.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.2"/><circle cx="' + (200 - p[0]) + '" cy="' + p[1] + '" r="3.2"/>'; }).join('');
+    var sec = document.createElement('section');
+    sec.className = 'xp'; sec.id = 'capes';
+    sec.innerHTML =
+      '<div class="wide"><div class="tile xp-tile">' +
+        '<div class="xp-text">' +
+          '<h2 data-t="Busquem on neix el dolor.|Buscamos dónde nace el dolor.">Busquem on neix el dolor.</h2>' +
+          '<p data-t="No només on fa mal. Per això en Juanjo mira el cos per capes, i tria la tècnica segons la capa on hi ha el problema.|No solo dónde duele. Por eso Juanjo mira el cuerpo por capas, y elige la técnica según la capa donde está el problema.">No només on fa mal. Per això en Juanjo mira el cos per capes, i tria la tècnica segons la capa on hi ha el problema.</p>' +
+          '<ol class="xp-list">' +
+            '<li data-l="0"><b data-t="Postura|Postura">Postura</b><span data-t="Com et mous i com et sostens. Osteopatia i ioga.|Cómo te mueves y cómo te sostienes. Osteopatía y yoga.">Com et mous i com et sostens. Osteopatia i ioga.</span></li>' +
+            '<li data-l="1"><b data-t="Músculs i fàscia|Músculos y fascia">Músculs i fàscia</b><span data-t="Contractures, tensió i punts de càrrega. Fisioteràpia, hijama i acupuntura.|Contracturas, tensión y puntos de carga. Fisioterapia, hijama y acupuntura.">Contractures, tensió i punts de càrrega. Fisioteràpia, hijama i acupuntura.</span></li>' +
+            '<li data-l="2"><b data-t="Articulacions i columna|Articulaciones y columna">Articulacions i columna</b><span data-t="Mobilitat, lesions i recuperació. Rehabilitació i osteopatia.|Movilidad, lesiones y recuperación. Rehabilitación y osteopatía.">Mobilitat, lesions i recuperació. Rehabilitació i osteopatia.</span></li>' +
+          '</ol>' +
+        '</div>' +
+        '<div class="xp-stage" aria-hidden="true"><div class="xp-scene">' +
+          '<div class="xp-layer" data-l="2"><svg viewBox="0 0 200 470">' + OUT + '<g class="xp-bone"><ellipse cx="100" cy="34" rx="13" ry="16"/><path d="M100 60 V238" stroke-dasharray="3 4"/><path d="' + SKL + '"/><path d="' + SKL + '" transform="translate(200 0) scale(-1 1)"/></g><g class="xp-joint">' + jointsSvg + '</g></svg></div>' +
+          '<div class="xp-layer" data-l="1"><svg viewBox="0 0 200 470">' + OUT + '<g class="xp-muscle"><path d="' + MUS + '"/><path d="' + MUS + '" transform="translate(200 0) scale(-1 1)"/></g></svg></div>' +
+          '<div class="xp-layer" data-l="0"><svg viewBox="0 0 200 470"><g class="xp-skin"><use href="#fg-half" fill="url(#fg-side)"/><use href="#fg-half" fill="url(#fg-side)" transform="translate(200 0) scale(-1 1)"/><ellipse cx="100" cy="36" rx="19.5" ry="23.5" fill="url(#fg-head)"/></g></svg></div>' +
+        '</div></div>' +
+      '</div></div>';
+    treatSec.parentNode.insertBefore(sec, treatSec);
+    sec.classList.add('static');
+  }
+
   // Spotlight cards: a soft light follows the pointer inside the card
   if (fine) $$('.review .others p, .builder, .steps li, .zones .plus').forEach(function (el) {
     el.classList.add('spot');
@@ -38,8 +101,18 @@
     document.body.appendChild(preview);
   }
 
+  // Pinned versions + Subresource Integrity: if the CDN file ever changes, the browser refuses to run it
+  var SRI = {
+    'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js': 'sha256-lsAbgfRKMpDitFMvVeLJU0sq3EMnOhnzdWsstB8P0LY=',
+    'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js': 'sha256-MIIZOQ5eO4TNoMSB5wyqmCCIOuEL2kTm6aFJqBqsSz8=',
+    'https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js': 'sha256-gEBHwdk5lzaYO7ONWoQflv63Q/RqUJCiUu3iyhv+Hxk='
+  };
   function load(src) {
-    return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+    return new Promise(function (ok, ko) {
+      var s = document.createElement('script'); s.src = src;
+      if (SRI[src]) { s.integrity = SRI[src]; s.crossOrigin = 'anonymous'; }
+      s.referrerPolicy = 'no-referrer'; s.onload = ok; s.onerror = ko; document.head.appendChild(s);
+    });
   }
 
   if (reduce) { wirePreview(null); return; }
@@ -109,12 +182,45 @@
         .fromTo(st.querySelector('p'), { autoAlpha: 0.25, y: 24 }, { autoAlpha: 1, y: 0, ease: 'none' }, 0);
     });
 
-    // ---------- Hero figure answers the pointer (mouse parallax, barely visible) ----------
+    // ---------- Hero card: 3D tilt toward the pointer, figures float on a deeper plane ----------
     if (fine && fig) {
-      var svg = fig.querySelector('svg');
-      var xTo = gsap.quickTo(svg, 'x', { duration: 0.8 }), yTo = gsap.quickTo(svg, 'y', { duration: 0.8 });
-      fig.addEventListener('pointermove', function (e) { var r = fig.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.04); yTo((e.clientY - r.top - r.height / 2) * 0.04); });
-      fig.addEventListener('pointerleave', function () { xTo(0); yTo(0); });
+      gsap.set(fig, { transformPerspective: 1000 });
+      var rxTo = gsap.quickTo(fig, 'rotationX', { duration: 0.7 }), ryTo = gsap.quickTo(fig, 'rotationY', { duration: 0.7 });
+      var svgs = fig.querySelectorAll('svg');
+      var sxTo = gsap.quickTo(svgs, 'x', { duration: 0.9 }), syTo = gsap.quickTo(svgs, 'y', { duration: 0.9 });
+      fig.addEventListener('pointermove', function (e) {
+        var r = fig.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        ryTo(nx * 7); rxTo(-ny * 6); sxTo(nx * 14); syTo(ny * 10);
+      });
+      fig.addEventListener('pointerleave', function () { rxTo(0); ryTo(0); sxTo(0); syTo(0); });
+    }
+
+    // ---------- Before / after: a one-time nudge shows the line can be dragged ----------
+    var ba = document.querySelector('.hero-fig.ba');
+    if (ba) {
+      var baR = ba.querySelector('.ba-range'), o = { v: 50 };
+      gsap.to(o, { v: 72, duration: 0.7, delay: 1.6, ease: 'power2.inOut', yoyo: true, repeat: 1,
+        onUpdate: function () { if (document.activeElement !== baR) { baR.value = o.v; ba.style.setProperty('--x', o.v + '%'); } } });
+    }
+
+    // ---------- Exploded view: layers separate in depth as you scroll ----------
+    var xp = document.getElementById('capes');
+    if (xp) {
+      xp.classList.remove('static');
+      var scene = xp.querySelector('.xp-scene'), layers = xp.querySelectorAll('.xp-layer'), items = xp.querySelectorAll('.xp-list li');
+      var setActive = function (p) { var k = p < 0.34 ? 0 : p < 0.67 ? 1 : 2; items.forEach(function (li, i) { li.classList.toggle('on', i <= k); }); };
+      mm.add('(min-width: 861px)', function () { build(150, true); });
+      mm.add('(max-width: 860px)', function () { build(80, false); });
+      function build(depth, pin) {
+        var tile = xp.querySelector('.xp-tile');
+        var t = gsap.timeline({ scrollTrigger: { trigger: tile, start: pin ? 'center center' : 'top 70%', end: pin ? '+=110%' : 'bottom 35%', scrub: 1.1, pin: pin, anticipatePin: 1,
+          onUpdate: function (s) { setActive(s.progress); } } });
+        t.fromTo(scene, { rotationY: 0, rotationX: 0 }, { rotationY: -40, rotationX: 8, ease: 'none' }, 0)
+         .fromTo(layers[2], { z: 0, autoAlpha: 0.2 }, { z: -depth, autoAlpha: 1, ease: 'none' }, 0)
+         .fromTo(layers[1], { z: 0, autoAlpha: 0.2 }, { z: 0, autoAlpha: 1, ease: 'none' }, 0)
+         .fromTo(layers[0], { z: 0 }, { z: depth, ease: 'none' }, 0);
+        return function () { gsap.set([scene, layers], { clearProps: 'all' }); };
+      }
     }
 
     // ---------- Magnet on the primary buttons ----------
@@ -126,10 +232,17 @@
 
     wirePreview(gsap);
     particles();
+    // Pins were created out of page order: sort them so each start accounts for the pins above it
+    ST.sort(); ST.refresh();
     window.addEventListener('load', function () { ST.refresh(); });
-    // Re-split the hero words after a language switch
+    // After a language switch: re-split the hero words and translate aria labels
     var setLang0 = window.setLang;
-    window.setLang = function (l) { setLang0(l); var h = document.querySelector('.hero h1'); if (h) { blurWords(h, true); } ST.refresh(); };
+    window.setLang = function (l) {
+      setLang0(l);
+      var h = document.querySelector('.hero h1'); if (h) blurWords(h, true);
+      $$('[data-t-aria]').forEach(function (el) { var p = el.getAttribute('data-t-aria').split('|'); el.setAttribute('aria-label', l === 'es' ? p[1] : p[0]); });
+      ST.refresh();
+    };
   }
 
   // Blur Text (React Bits idea): split into words that rise and come into focus
@@ -138,10 +251,11 @@
     var text = el.textContent.trim();
     el.setAttribute('aria-label', text);
     el.innerHTML = '';
-    text.split(/\s+/).forEach(function (w, i) {
+    var words = text.split(/\s+/);
+    words.forEach(function (w, i) {
       var s = document.createElement('span'); s.className = 'bw'; s.setAttribute('aria-hidden', 'true'); s.textContent = w;
       s.style.display = 'inline-block';
-      el.appendChild(s); if (i < text.split(/\s+/).length - 1) el.appendChild(document.createTextNode(' '));
+      el.appendChild(s); if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
     });
     el.dataset.split = '1';
   }
