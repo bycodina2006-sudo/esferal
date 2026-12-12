@@ -1,0 +1,58 @@
+/* Esferal v6: cinematic layer over v5 (loaded only with ?cine).
+   GSAP + ScrollTrigger + Lenis. Everything stays readable without JS or with reduced motion. */
+
+html.cine { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Giant cropped wordmark at the foot of the hero */
+.cine .hero { padding-bottom: 0; }
+.wordmark { position: relative; z-index: 0; margin: 40px 0 0; padding: 0 22px; text-align: center; white-space: nowrap; pointer-events: none; user-select: none;
+  font-size: clamp(96px, 23.5vw, 360px); font-weight: 700; line-height: .78; letter-spacing: -0.065em; color: #161a30; overflow: hidden; height: .62em; }
+.wordmark span { display: inline-block; will-change: transform; }
+body:not(.clar) .wordmark { color: #f5f5f7; }
+
+/* Headings rise out of a mask */
+html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
+
+/* Statement becomes a full-bleed dusk scene */
+.cine body.clar .statement { background: linear-gradient(170deg, #1c2056 0%, #34347e 45%, #6a4f9a 80%, #b9728a 115%); }
+.cine body.clar .statement h2 { color: #fff; }
+.cine body.clar .statement p { color: rgba(255,255,255,.78); }
+.cine body.clar .rings span { border-color: rgba(200,214,255,var(--o)); }
+.cine body.clar .rings span:nth-child(1) { border-color: rgba(255,138,125,.9); box-shadow: 0 0 40px rgba(255,138,125,.35); }
+
+/* Treatments as an index list with a floating preview (desktop) */
+@media (min-width: 861px) {
+  .cine .treat { grid-template-columns: 1fr; gap: 0; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; overflow: visible; }
+  .cine .treat > div { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 48px; align-items: start; padding: 30px 0; background: none !important;
+    border-bottom: 1px solid var(--line); position: relative; }
+  .cine .treat dt { grid-row: span 2; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; transition: transform 500ms var(--ease-out), color 300ms ease; }
+  .cine .treat dd { grid-column: 2; }
+  .cine .treat dd.zs { margin-top: 12px; }
+  .cine .treat > div::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--ease-out); }
+}
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  .cine .treat > div:hover dt { transform: translateX(14px); color: var(--accent); }
+  .cine .treat > div:hover::before { transform: scaleX(1); }
+}
+.treat-preview { position: fixed; left: 0; top: 0; z-index: 50; width: 220px; height: 280px; border-radius: 22px; overflow: hidden; pointer-events: none; visibility: hidden; opacity: 0;
+  background: linear-gradient(155deg, #262c66 0%, #3a3a8a 46%, #7a5aa8 82%, #c77b8e 120%); box-shadow: 0 30px 60px -24px rgba(28,32,70,.55); }
+.treat-preview svg { position: absolute; left: 50%; top: 6%; height: 104%; transform: translateX(-50%); overflow: visible; }
+.treat-preview .body { stroke: rgba(200,222,255,.55); stroke-width: .8; vector-effect: non-scaling-stroke; }
+.treat-preview .tp-dot .halo { fill: rgba(255,111,97,.35); }
+.treat-preview .tp-dot .dot { fill: #070b18; stroke: #ff8a7d; stroke-width: 1.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 5px #ff8a7d); }
+.treat-preview p { position: absolute; left: 14px; right: 14px; bottom: 12px; font-size: 13px; font-weight: 600; color: #fff; }
+@media (max-width: 860px), (pointer: coarse) { .treat-preview { display: none; } }
+
+/* Spotlight cards (Aceternity / React Bits idea) */
+.spot { position: relative; isolation: isolate; }
+.spot::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(49,86,224,.10), transparent 65%); }
+.zones .plus.spot::after { z-index: 0; background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.18), transparent 70%); }
+.spot:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-motion .cine-rise { clip-path: none; }
+}

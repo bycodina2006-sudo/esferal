@@ -24,6 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=optional" rel="stylesheet">
+<script>
+  /* v6: the cinematic layer loads only with ?cine, so v5 stays as it is */
+  {
+    document.documentElement.classList.add('cine');
+    document.write('<link rel="stylesheet" href="cinematic.css">');
+  }
+</script>
 <style>
   /* Blend of 0 (Apple product page: structure, type, pills, "closer look" tile, statement)
      and 2 (night instrument: dark ground, translucent glowing body, scan, console builder). */
@@ -748,5 +755,6 @@
   }
 </script>
 <script src="core.js"></script>
+<script>if (document.documentElement.classList.contains('cine')) { var c = document.createElement('script'); c.src = 'cinematic.js'; document.body.appendChild(c); }</script>
 </body>
 </html>
