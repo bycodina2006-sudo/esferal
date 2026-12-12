@@ -31,20 +31,57 @@
     // extra sore spots on the "before" body: lower back and knee
     painSvg.insertAdjacentHTML('beforeend', '<g class="hf-pt live"><circle class="halo" cx="100" cy="190" r="8"/><circle class="dot" cx="100" cy="190" r="5"/></g><g class="hf-pt live"><circle class="halo" cx="60" cy="110" r="8"/><circle class="dot" cx="60" cy="110" r="5"/></g>');
     before.appendChild(painSvg);
-    before.insertAdjacentHTML('beforeend', '<span class="ba-tag" data-t="Abans|Antes">Abans</span>');
+    after.querySelectorAll('.hf-pt').forEach(function (g) { g.classList.remove('live'); }); // after treatment: no sore spot left
     var hintLink = document.createElement('a');
     hintLink.className = 'hint'; hintLink.href = '#zones';
     hintLink.setAttribute('data-t', hint.getAttribute('data-t')); hintLink.textContent = hint.textContent;
     card.appendChild(after);
     card.appendChild(before);
-    card.insertAdjacentHTML('beforeend', '<span class="ba-tag ba-tag-r" aria-hidden="true" data-t="Després|Después">Després</span><span class="ba-line" aria-hidden="true"><i></i></span>' +
+    card.insertAdjacentHTML('beforeend', '<button type="button" class="ba-tag" data-go="100" data-t="Abans|Antes">Abans</button>' +
+      '<button type="button" class="ba-tag ba-tag-r" data-go="0" data-t="Després|Después">Després</button><span class="ba-line" aria-hidden="true"><i></i></span>' +
       '<input class="ba-range" type="range" min="0" max="100" value="50" data-t-aria="Compara el cos abans i després del tractament|Compara el cuerpo antes y después del tratamiento" aria-label="Compara el cos abans i després del tractament">');
     card.appendChild(hintLink);
     figLink.parentNode.replaceChild(card, figLink);
     var range = card.querySelector('.ba-range');
     var setX = function (v) { card.style.setProperty('--x', v + '%'); };
-    range.addEventListener('input', function () { setX(range.value); });
+    range.addEventListener('input', function () { card.dataset.touched = '1'; setX(range.value); });
     setX(50);
+    // The line follows the finger or mouse from anywhere on the card (the range stays for keyboards)
+    var drag = null, raf = 0, nextX = 50;
+    var moveTo = function (clientX) {
+      var r = card.getBoundingClientRect();
+      nextX = Math.max(0, Math.min(100, (clientX - r.left) / r.width * 100));
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; setX(nextX); range.value = nextX; });
+    };
+    // "Abans" shows the whole before-body, "Després" the whole after-body, with a short glide
+    var cur = 50;
+    var glide = function (to) {
+      var from = parseFloat(range.value) || 50, t0 = performance.now(), dur = reduce ? 1 : 450;
+      card.dataset.touched = '1';
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        cur = from + (to - from) * e; setX(cur); range.value = cur;
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    };
+    card.querySelectorAll('.ba-tag').forEach(function (b) { b.addEventListener('click', function () { glide(+b.dataset.go); }); });
+    card.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.hint, .ba-tag')) return;
+      drag = { x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) {
+        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical: the page scrolls
+        if (Math.abs(dx) < 4) return;
+        drag.on = true; card.dataset.touched = '1'; card.setPointerCapture(drag.id);
+      }
+      moveTo(e.clientX);
+    });
+    var endDrag = function () { drag = null; };
+    card.addEventListener('pointerup', endDrag);
+    card.addEventListener('pointercancel', endDrag);
   }
 
   // ---------- Exploded view: the body in layers (posture, muscle, joints) ----------
@@ -69,6 +106,7 @@
             '<li data-l="1"><b data-t="Músculs i fàscia|Músculos y fascia">Músculs i fàscia</b><span data-t="Contractures, tensió i punts de càrrega. Fisioteràpia, hijama i acupuntura.|Contracturas, tensión y puntos de carga. Fisioterapia, hijama y acupuntura.">Contractures, tensió i punts de càrrega. Fisioteràpia, hijama i acupuntura.</span></li>' +
             '<li data-l="2"><b data-t="Articulacions i columna|Articulaciones y columna">Articulacions i columna</b><span data-t="Mobilitat, lesions i recuperació. Rehabilitació i osteopatia.|Movilidad, lesiones y recuperación. Rehabilitación y osteopatía.">Mobilitat, lesions i recuperació. Rehabilitació i osteopatia.</span></li>' +
           '</ol>' +
+          '<p class="xp-desc" aria-live="polite"></p>' +
         '</div>' +
         '<div class="xp-stage" aria-hidden="true"><div class="xp-spin"><div class="xp-scene">' +
           '<div class="xp-layer" data-l="2"><svg viewBox="0 0 200 470">' + OUT + '<g class="xp-bone"><ellipse cx="100" cy="34" rx="13" ry="16"/><path d="M100 60 V238" stroke-dasharray="3 4"/><path d="' + SKL + '"/><path d="' + SKL + '" transform="translate(200 0) scale(-1 1)"/></g><g class="xp-joint">' + jointsSvg + '</g></svg></div>' +
@@ -200,7 +238,7 @@
     if (ba) {
       var baR = ba.querySelector('.ba-range'), o = { v: 50 };
       gsap.to(o, { v: 72, duration: 0.7, delay: 1.6, ease: 'power2.inOut', yoyo: true, repeat: 1,
-        onUpdate: function () { if (document.activeElement !== baR) { baR.value = o.v; ba.style.setProperty('--x', o.v + '%'); } } });
+        onUpdate: function () { if (document.activeElement !== baR && !ba.dataset.touched) { baR.value = o.v; ba.style.setProperty('--x', o.v + '%'); } } });
     }
 
     // ---------- Exploded view: layers separate in depth as you scroll ----------
@@ -209,18 +247,22 @@
       xp.classList.remove('static');
       var scene = xp.querySelector('.xp-scene'), layers = xp.querySelectorAll('.xp-layer'), items = xp.querySelectorAll('.xp-list li');
       // One layer at a time: the active one is lit, the other two almost vanish
-      var current = -1;
-      var setActive = function (p) {
-        var k = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
+      var current = -1, lockP = null, lastP = 0;
+      var setActive = function (p, manual) {
+        // After a tap, keep the chosen layer until the visitor really scrolls on
+        var isManual = typeof manual === 'number';
+        if (!isManual) { lastP = p; if (lockP !== null) { if (Math.abs(p - lockP) < 0.2) return; lockP = null; } }
+        var k = isManual ? manual : p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
         if (k === current) return; current = k;
         items.forEach(function (li, i) { li.classList.toggle('on', i === k); });
+        var desc = xp.querySelector('.xp-desc'); if (desc) desc.textContent = items[k].querySelector('span').textContent;
         layers.forEach(function (ly) { gsap.to(ly, { autoAlpha: +ly.dataset.l === k ? 1 : 0.07, duration: 0.45, overwrite: 'auto' }); });
       };
       setActive(0);
 
       // Tap a layer in the list to show it
       items.forEach(function (li, i) {
-        li.addEventListener('click', function () { current = -1; setActive(i / 3 + 0.01); });
+        li.addEventListener('click', function () { lockP = lastP; current = -1; setActive(0, i); });
       });
 
       // Grab the body and turn it in 3D: it follows the mouse or finger, then keeps a little momentum

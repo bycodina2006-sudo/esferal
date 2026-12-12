@@ -53,10 +53,17 @@ html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
 .ba-before .body { stroke: rgba(255,200,190,.5); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .ba-tag { position: absolute; top: 18px; left: 20px; z-index: 3; font-size: 13px; font-weight: 600; color: #fff; padding: 5px 11px; border-radius: 980px; background: rgba(255,255,255,.16); }
 .ba-tag-r { left: auto; right: 20px; }
+button.ba-tag { z-index: 5; border: 0; font-family: inherit; cursor: pointer; padding: 8px 14px; min-height: 36px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color 200ms ease, transform 160ms var(--ease-out); }
+button.ba-tag:active { transform: scale(0.96); }
+button.ba-tag:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { button.ba-tag:hover { background: rgba(255,255,255,.3); } }
 .ba-line { position: absolute; top: 0; bottom: 0; left: var(--x); z-index: 3; width: 2px; margin-left: -1px; background: rgba(255,255,255,.85); pointer-events: none; }
 .ba-line i { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 .ba-line i::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #262c66; font-style: normal; }
-.ba-range { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+/* The range is only for keyboards now; pointer and finger drag the card itself */
+.ba-range { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.hero-fig.ba { touch-action: pan-y; cursor: ew-resize; -webkit-user-select: none; user-select: none; }
 .ba-range:focus-visible + .hint, .hero-fig.ba:has(.ba-range:focus-visible) .ba-line i { outline: 3px solid #fff; outline-offset: 3px; }
 .hero-fig.ba .hint { z-index: 5; }
 
@@ -69,6 +76,7 @@ html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
 .xp-list { list-style: none; display: grid; gap: 14px; }
 .xp-list li { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.07); opacity: .5; transition: opacity 400ms ease, background-color 400ms ease; }
 .xp-list li.on, .xp.static .xp-list li { opacity: 1; background: rgba(255,255,255,.13); }
+.xp-desc { display: none; }
 .xp-list b { display: block; font-size: 17px; margin-bottom: 2px; }
 .xp-list span { font-size: 14px; color: rgba(255,255,255,.75); }
 .xp-list li[data-l="1"] b { color: #ffb3a8; } .xp-list li[data-l="2"] b { color: #b9dcff; }
@@ -90,8 +98,17 @@ html.has-motion .cine-rise { clip-path: inset(0 0 100% 0); }
 .xp.static .xp-layer[data-l="2"] { transform: translateZ(-150px); }
 @media (max-width: 860px) {
   .xp { padding-bottom: 80px; }
-  .xp-tile { grid-template-columns: 1fr; padding: 28px 18px; }
-  .xp-stage { height: 420px; order: -1; }
+  /* Phone: title, then the figure, then three short layer buttons and the chosen layer's text, all in one view */
+  .xp .tile.xp-tile { grid-template-columns: 1fr; padding: 28px 18px; gap: 0; }
+  .xp-text { display: contents; }
+  .xp-text h2 { order: 0; font-size: 36px; }
+  .xp-text > p:not(.xp-desc) { order: 1; font-size: 17px; margin-bottom: 0; }
+  .xp-list { order: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .xp-list li { padding: 10px 6px; text-align: center; display: grid; place-items: center; min-height: 52px; }
+  .xp-list b { font-size: 13px; line-height: 1.2; margin: 0; }
+  .xp-list span { display: none; }
+  .xp-desc { order: 4; display: block; font-size: 14px; color: rgba(255,255,255,.8); margin-top: 12px; min-height: 3em; }
+  .xp-stage { height: 400px; order: 2; }
   .xp-scene { width: 180px; height: 420px; }
   .xp.static .xp-layer[data-l="0"] { transform: translateZ(80px); }
   .xp.static .xp-layer[data-l="2"] { transform: translateZ(-80px); }

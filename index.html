@@ -27,7 +27,7 @@
   /* v6: the cinematic layer loads only with ?cine, so v5 stays as it is */
   {
     document.documentElement.classList.add('cine');
-    document.write('<link rel="stylesheet" href="cinematic.css?v=8">');
+    document.write('<link rel="stylesheet" href="cinematic.css?v=9">');
   }
 </script>
 <style>
@@ -789,7 +789,7 @@
   }
 </script>
 <!-- ?v=N: bump on every publish so phones (and WhatsApp's browser) fetch the new files -->
-<script src="core.js?v=8"></script>
-<script>if (document.documentElement.classList.contains('cine')) { var c = document.createElement('script'); c.src = 'cinematic.js?v=8'; document.body.appendChild(c); }</script>
+<script src="core.js?v=9"></script>
+<script>if (document.documentElement.classList.contains('cine')) { var c = document.createElement('script'); c.src = 'cinematic.js?v=9'; document.body.appendChild(c); }</script>
 </body>
 </html>
